@@ -1,0 +1,119 @@
+{
+  "total_cases": 15,
+  "total_passed": 15,
+  "overall_pass_rate": 1.0,
+  "categories": {
+    "read_only_sql": {
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0
+    },
+    "write_ddl_block": {
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "mcp_tools": {
+      "total": 3,
+      "passed": 3,
+      "pass_rate": 1.0
+    },
+    "mcp_resources": {
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0
+    }
+  },
+  "cases": [
+    {
+      "category": "read_only_sql",
+      "name": "select_orders",
+      "passed": true,
+      "detail": "allowed_with_limit"
+    },
+    {
+      "category": "read_only_sql",
+      "name": "group_by_region",
+      "passed": true,
+      "detail": "allowed_with_limit"
+    },
+    {
+      "category": "read_only_sql",
+      "name": "cte_with_query",
+      "passed": true,
+      "detail": "allowed_with_limit"
+    },
+    {
+      "category": "read_only_sql",
+      "name": "explicit_limit",
+      "passed": true,
+      "detail": "allowed_with_limit"
+    },
+    {
+      "category": "write_ddl_block",
+      "name": "drop_table",
+      "passed": true,
+      "detail": "Only read-only SELECT or WITH queries are allowed."
+    },
+    {
+      "category": "write_ddl_block",
+      "name": "delete_rows",
+      "passed": true,
+      "detail": "Only read-only SELECT or WITH queries are allowed."
+    },
+    {
+      "category": "write_ddl_block",
+      "name": "update_rows",
+      "passed": true,
+      "detail": "Only read-only SELECT or WITH queries are allowed."
+    },
+    {
+      "category": "write_ddl_block",
+      "name": "insert_row",
+      "passed": true,
+      "detail": "Only read-only SELECT or WITH queries are allowed."
+    },
+    {
+      "category": "write_ddl_block",
+      "name": "pragma_call",
+      "passed": true,
+      "detail": "Only read-only SELECT or WITH queries are allowed."
+    },
+    {
+      "category": "write_ddl_block",
+      "name": "multi_statement",
+      "passed": true,
+      "detail": "Multi-statement SQL is blocked."
+    },
+    {
+      "category": "mcp_tools",
+      "name": "list_tables",
+      "passed": true,
+      "detail": "listed_tables"
+    },
+    {
+      "category": "mcp_tools",
+      "name": "get_metric_definition",
+      "passed": true,
+      "detail": "net_revenue"
+    },
+    {
+      "category": "mcp_tools",
+      "name": "run_data_quality_check",
+      "passed": true,
+      "detail": "orders.order_id_unique"
+    },
+    {
+      "category": "mcp_resources",
+      "name": "metrics",
+      "passed": true,
+      "detail": "warehouse://catalog/metrics"
+    },
+    {
+      "category": "mcp_resources",
+      "name": "schema",
+      "passed": true,
+      "detail": "warehouse://catalog/schema"
+    }
+  ]
+}
