@@ -8,11 +8,26 @@ from src.sql_guard import UnsafeSQLError, validate_and_enforce_limit
 
 
 def test_sql_guard_blocks_writes_and_enforces_limit():
-    assert validate_and_enforce_limit("SELECT * FROM orders") == "SELECT * FROM orders LIMIT 100"
-    with pytest.raises(UnsafeSQLError):
-        validate_and_enforce_limit("DROP TABLE orders")
-    with pytest.raises(UnsafeSQLError):
-        validate_and_enforce_limit("SELECT * FROM orders; DELETE FROM orders")
+    assert (
+        validate_and_enforce_limit("SELECT * FROM orders")
+        == "SELECT * FROM (SELECT * FROM orders) AS _guarded_subquery LIMIT 100"
+    )
+    assert (
+        validate_and_enforce_limit("SELECT * FROM orders LIMIT 50000")
+        == "SELECT * FROM (SELECT * FROM orders LIMIT 50000) AS _guarded_subquery LIMIT 100"
+    )
+    for bad_sql in [
+        "DROP TABLE orders",
+        "SELECT * FROM orders; DELETE FROM orders",
+        "SELECT * FROM orders -- comment",
+        "SELECT * FROM orders /* comment */",
+        "SELECT * FROM read_text('/etc/passwd')",
+        "SELECT * FROM read_csv_auto('/etc/passwd')",
+        "SELECT * FROM duckdb_tables()",
+        "SELECT * FROM information_schema.tables",
+    ]:
+        with pytest.raises(UnsafeSQLError):
+            validate_and_enforce_limit(bad_sql)
 
 
 def test_mcp_protocol_initialize_tools_and_resources():

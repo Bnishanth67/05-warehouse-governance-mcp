@@ -137,7 +137,7 @@ class WarehouseGovernanceMCPServer:
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
 
             return {"jsonrpc": "2.0", "id": req_id, "result": result}
-        except (UnsafeSQLError, ValueError, KeyError) as exc:
+        except (UnsafeSQLError, ValueError, KeyError, duckdb.Error) as exc:
             return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32000, "message": str(exc)}}
 
 

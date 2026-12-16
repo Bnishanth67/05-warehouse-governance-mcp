@@ -54,6 +54,9 @@ def create_governed_warehouse() -> duckdb.DuckDBPyConnection:
             ('TCK-502', 'CUST-02', 'P2', 20, 60),
             ('TCK-503', 'CUST-03', 'P1', 18, 30),
             ('TCK-504', 'CUST-03', 'P2', 75, 60);
+
+        SET enable_external_access = false;
+        SET lock_configuration = true;
         """
     )
     return con
