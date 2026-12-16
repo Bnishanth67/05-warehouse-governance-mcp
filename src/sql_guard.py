@@ -38,4 +38,4 @@ def validate_and_enforce_limit(sql: str, max_limit: int = 100) -> str:
     if FORBIDDEN_KEYWORDS.search(cleaned):
         raise UnsafeSQLError("Query contains forbidden write/DDL/system/file-access keyword.")
 
-    return f"SELECT * FROM ({cleaned}) AS _guarded_subquery LIMIT {max_limit}"
+    return f"SELECT * FROM (\n{cleaned}\n) AS q LIMIT {max_limit}"
